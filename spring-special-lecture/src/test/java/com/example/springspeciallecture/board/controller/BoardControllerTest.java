@@ -2,6 +2,7 @@ package com.example.springspeciallecture.board.controller;
 
 import com.example.springspeciallecture.account.entity.Account;
 import com.example.springspeciallecture.account_profile.entity.AccountProfile;
+import com.example.springspeciallecture.board.service.BoardServiceTests;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -31,8 +32,8 @@ public class BoardControllerTest {
 	//백로그
 	void 인증되지_않은_사용자의_게시물_리스트_요청() {
 		//내가 아닌 다른사람들이 행위를 한거를 인지하기 위해 사용자가 필요함
-		Account otherAccount = ;
-		AccountProfile otherAccountProfile = ;
+		Account otherAccount = BoardServiceTests.createAccountWithId(150L);
+		AccountProfile otherAccountProfile = BoardServiceTests.createAccountProfileWithIdAndAccount(200L, otherAccount);
 
 		// 게시물이 무엇을 표한할 것이냐?
 		Board board = new Board("테스트 제목", otherAccountProfile, "테스트 목적의 내용");
@@ -55,7 +56,6 @@ public class BoardControllerTest {
 		 Integer requestPageItems = 10;
 		 ListBoardRequestForm requestForm = new ListBoardRequestForm(requestPageNumber, requestPageItems);
 		 ListBoardResponseForm responseForm = boardController.boardList(requestForm);
-
 
 		 assertEquals(totalItems, responseForm.getTotlaItems());
 		 assertEquals(totalPages, responseForm.getTotalPages());
