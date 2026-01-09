@@ -1,5 +1,6 @@
 package com.example.springspeciallecture.board.controller.response_form;
 
+import com.example.springspeciallecture.board.service.response.ListBoardResponse;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
