@@ -1,5 +1,6 @@
 package com.example.springspeciallecture.board.service.response;
 
+import com.example.springspeciallecture.board.entity.Board;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -8,6 +9,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Getter
 @RequiredArgsConstructor
@@ -20,12 +22,14 @@ public class ListBoardResponse {
 		return boardList.stream().map(board -> {
 			Map<String, Object> boardMap = new HashMap<>();
 
-			boardMap.put("boardId", board.getBoardId());
+			boardMap.put("board", board.getBoardId());
 			boardMap.put("title", board.getTitle());
 			boardMap.put("content", board.getContent());
-			boardMap.put("nickname", board.getNickname());
+			boardMap.put("nickname", board.getWriter().getNickname());
 			boardMap.put("createDate", formatDate(board.getCreateDate()));
-		});
+
+			return boardMap;
+		}).collect(Collectors.toList());
 	}
 
 	private String formatDate (LocalDateTime dateTime) {

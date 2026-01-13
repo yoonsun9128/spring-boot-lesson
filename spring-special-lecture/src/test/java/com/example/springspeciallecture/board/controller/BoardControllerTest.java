@@ -2,12 +2,19 @@ package com.example.springspeciallecture.board.controller;
 
 import com.example.springspeciallecture.account.entity.Account;
 import com.example.springspeciallecture.account_profile.entity.AccountProfile;
+import com.example.springspeciallecture.board.controller.request_form.ListBoardRequestForm;
+import com.example.springspeciallecture.board.controller.response_form.ListBoardResponseForm;
+import com.example.springspeciallecture.board.entity.Board;
+import com.example.springspeciallecture.board.service.BoardService;
 import com.example.springspeciallecture.board.service.BoardServiceTests;
+import com.example.springspeciallecture.board.service.response.ListBoardResponse;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.LocalDateTime;
@@ -22,6 +29,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class) //쓸데없는걸 할필요가 없어진다..?
 public class BoardControllerTest {
 
+	private static final Logger log = LoggerFactory.getLogger(BoardControllerTest.class);
 	@InjectMocks
 	private  BoardController boardController;
 
@@ -57,14 +65,16 @@ public class BoardControllerTest {
 		 ListBoardRequestForm requestForm = new ListBoardRequestForm(requestPageNumber, requestPageItems);
 		 ListBoardResponseForm responseForm = boardController.boardList(requestForm);
 
-		 assertEquals(totalItems, responseForm.getTotlaItems());
+		 assertEquals(totalItems, responseForm.getTotalItmes());
 		 assertEquals(totalPages, responseForm.getTotalPages());
 		 assertEquals(1, responseForm.getBoardList().size());
 
-		 Map<String, Objects> boardMap = responseForm.getBoardList().get(0);
+		 Map<String, Object> boardMap = responseForm.getBoardList().get(0);
 		 assertEquals(board.getBoardId(), boardMap.get("board"));
-		 assertEquals(board.getTtle(), boardMap.get("title"));
+		 assertEquals(board.getTitle(), boardMap.get("title"));
 		 assertEquals(board.getContent(), boardMap.get("content"));
-		 assertEquals(otherAccountProfile.getNickname()), boardMap.get("nickname");
+		 log.info("check : {}", otherAccountProfile.getNickname());
+		 log.info("check2: {}", boardMap.get("nickname"));
+		 assertEquals(otherAccountProfile.getNickname(), boardMap.get("nickname"));
 	}
 }

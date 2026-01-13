@@ -1,6 +1,9 @@
 package com.example.springspeciallecture.board.controller;
 
 import com.example.springspeciallecture.board.controller.request_form.ListBoardRequestForm;
+import com.example.springspeciallecture.board.controller.response_form.ListBoardResponseForm;
+import com.example.springspeciallecture.board.service.BoardService;
+import com.example.springspeciallecture.board.service.response.ListBoardResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,10 +26,9 @@ public class BoardController {
 
 		ListBoardResponse response = boardService.list(requestForm.toListBoardRequest());
 
-		return ListBoardResposeForm.form(
-				List.of(response);
-				(int) response.getTotalItems(),
-				response.getTotalPages()
-		);
+		return ListBoardResponseForm.from(
+				List.of(response),
+				response.getTotalItems(),
+				response.getTotalPages());
 	}
 }

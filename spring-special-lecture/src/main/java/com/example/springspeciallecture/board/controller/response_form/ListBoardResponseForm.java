@@ -13,14 +13,13 @@ import java.util.stream.Collectors;
 public class ListBoardResponseForm {
 
 	final private List<Map<String, Object>> boardList;
-	final private Integer totalItmes;
+	final private Long totalItmes;
 	final private Integer totalPages;
 
-	public static ListBoardResponseForm from(List<ListBoardResponse> boardResponses, Integer totalItmes, Integer totalPages) {
-		List<Map<String, Object>> combinedBoardList = boardResponses.stream()
-				.flatMap(response -> response.getBoardWithNickname().stream())
-				.collect(Collectors.toList()); //list로 받는다
-
+	public static ListBoardResponseForm from(List<ListBoardResponse> boardListResponse, Long totalItmes, Integer totalPages) {
+		List<Map<String, Object>> combinedBoardList = boardListResponse.stream()
+				.flatMap(response -> response.getBoardListWithNicknames().stream())
+				.collect(Collectors.toList());
 		return new ListBoardResponseForm(combinedBoardList, totalItmes, totalPages);
 	}
 }

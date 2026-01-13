@@ -4,6 +4,8 @@ import com.example.springspeciallecture.account.entity.*;
 import com.example.springspeciallecture.account.repository.AccountRepository;
 import com.example.springspeciallecture.account_profile.entity.AccountProfile;
 import com.example.springspeciallecture.account_profile.repository.AccountProfileRepository;
+import com.example.springspeciallecture.board.entity.Board;
+import com.example.springspeciallecture.board.repository.BoardRepository;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.test.util.ReflectionTestUtils;
